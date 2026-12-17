@@ -1,0 +1,27 @@
+
+env: "local"
+
+storage:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  bdname: "short_url"
+  sslmode: "disable"
+
+http_server:
+  address: "localhost:8080"
+  timeout: 4s
+  idle_timeout: 60s
+
+auth:
+  token_ttl: 60m
+
+# Не более login_max_fails неудачных попыток входа под одним логином за login_window, затем ответ 429.
+security:
+  login_max_fails: 5
+  login_window: 15m
+
+# Ключи защиты от повторов (Idempotency-Key) хранятся key_ttl, устаревшие удаляются раз в cleanup_interval.
+idempotency:
+  key_ttl: 48h
+  cleanup_interval: 1h
